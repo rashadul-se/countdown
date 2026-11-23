@@ -9,7 +9,7 @@ import streamlit as st
 
 import moon
 
-st.set_page_config(page_title="Vote on Goodreads Choice Award'26", page_icon="🗳️", layout="centered")
+st.set_page_config(page_title="Thanksgiving Day 2026", page_icon="🗳️", layout="centered")
 
 st.markdown(
     """
@@ -33,7 +33,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.markdown('<div class="title">🗳️Vote! Goodreads Choice Award 2026</div>', unsafe_allow_html=True)
+st.markdown('<div class="title">Thanksgiving Day 2026</div>', unsafe_allow_html=True)
 
 # ---- Settings -------------------------------------------------------------
 with st.sidebar:
@@ -44,10 +44,10 @@ with st.sidebar:
         help="US daylight time ends Nov 1, 2026, so Nov 3 in New York is EST (UTC-5). "
         "Turn this on to count to UTC-4 anyway.",
     )
-    target_time = st.time_input("Target time on Nov 22", value=dtime(23,59))
+    target_time = st.time_input("Target time on Nov 26", value=dtime(19,00))
 
 tz = timezone(timedelta(hours=-4), "EDT") if fixed_edt else ZoneInfo("America/New_York")
-TARGET = datetime(2026, 11, 22, target_time.hour, target_time.minute, tzinfo=tz)
+TARGET = datetime(2026, 11, 26, target_time.hour, target_time.minute, tzinfo=tz)
 
 st.markdown(
     f'<div class="sub">Counting down to {TARGET:%A, %B %-d, %Y, %-I:%M %p} {TARGET.tzname()}'
@@ -75,7 +75,7 @@ def countdown():
     left = (TARGET - now).total_seconds()
 
     if left <= 0:
-        st.success("Voting on Opening Round Done! Lets Go for final round from Nov 24-29. Winners announced on Dec 3/26" )
+        st.success("Happy Thanksgiving day! Bon appetit!")
         return
 
     # Earth: standard days / hours / minutes / seconds
