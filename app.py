@@ -9,7 +9,7 @@ import streamlit as st
 
 import moon
 
-st.set_page_config(page_title="Christmas Eve 2026", page_icon="🗳️", layout="centered")
+st.set_page_config(page_title="Smashwords End of Year Sale ", page_icon="🗳️", layout="centered")
 
 st.markdown(
     """
@@ -33,7 +33,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.markdown('<div class="title">Christmas Eve 2026</div>', unsafe_allow_html=True)
+st.markdown('<div class="title">Smashwords End of Year Sale</div>', unsafe_allow_html=True)
 
 # ---- Settings -------------------------------------------------------------
 with st.sidebar:
@@ -44,13 +44,13 @@ with st.sidebar:
         help="US daylight time ends Nov 1, 2026, so Nov 3 in New York is EST (UTC-5). "
         "Turn this on to count to UTC-4 anyway.",
     )
-    target_time = st.time_input("Target time on Dec 24", value=dtime(19,00))
+    target_time = st.time_input("End on January 01, 27", value=dtime(23,59))
 
 tz = timezone(timedelta(hours=-4), "EDT") if fixed_edt else ZoneInfo("America/New_York")
-TARGET = datetime(2026, 12, 24, target_time.hour, target_time.minute, tzinfo=tz)
+TARGET = datetime(2027,01,01, target_time.hour, target_time.minute, tzinfo=tz)
 
 st.markdown(
-    f'<div class="sub">Counting down to {TARGET:%A, %B %-d, %Y, %-I:%M %p} {TARGET.tzname()}'
+    f'<div class="sub">Ends on {TARGET:%A, %B %-d, %Y, %-I:%M %p} {TARGET.tzname()}'
     f" ({TARGET.astimezone(timezone.utc):%H:%M} UTC)</div>",
     unsafe_allow_html=True,
 )
@@ -75,7 +75,7 @@ def countdown():
     left = (TARGET - now).total_seconds()
 
     if left <= 0:
-        st.success("Merry Christmas! Upcoming Scifi Mystery, Suspense, and Crime Thriller story will be premiered on Youtube. Subscribe @authorrashaross")
+        st.success("Happy New Year! Did you shop? Email or Subscribe at my channels. Upcoming Scifi Mystery, Suspense, Psychological and Crime Thriller story will be premiered on Youtube, Kindle Stores, eBook Stores, Spotify, and SoundCloud. Listen. Subscribe. Comment. Youtube @authorrashaross")
         return
 
     # Earth: standard days / hours / minutes / seconds
