@@ -9,7 +9,7 @@ import streamlit as st
 
 import moon
 
-st.set_page_config(page_title="Smashwords End of Year Sale ", page_icon="🗳️", layout="centered")
+st.set_page_config(page_title="Smashwords End of Year Sale", page_icon="🗳️", layout="centered")
 
 st.markdown(
     """
@@ -33,7 +33,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.markdown('<div class="title">Smashwords End of Year Sale</div>', unsafe_allow_html=True)
+st.markdown('<div class="title">Smashwords End of Year Sale. Find me: Rasha Ross</div>', unsafe_allow_html=True)
 
 # ---- Settings -------------------------------------------------------------
 with st.sidebar:
@@ -44,7 +44,7 @@ with st.sidebar:
         help="US daylight time ends Nov 1, 2026, so Nov 3 in New York is EST (UTC-5). "
         "Turn this on to count to UTC-4 anyway.",
     )
-    target_time = st.time_input("Ends on January 01, 27", value=dtime(23,59))
+    target_time = st.time_input("Subscribe. Like. Comment. Email for questions or redemption code. Ends on January 01, 27", value=dtime(23,59))
 
 tz = timezone(timedelta(hours=-4), "EDT") if fixed_edt else ZoneInfo("America/New_York")
 TARGET = datetime(2027,1,1, target_time.hour, target_time.minute, tzinfo=tz)
