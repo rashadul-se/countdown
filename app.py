@@ -44,10 +44,10 @@ with st.sidebar:
         help="US daylight time ends Nov 1, 2026, so Nov 3 in New York is EST (UTC-5). "
         "Turn this on to count to UTC-4 anyway.",
     )
-    target_time = st.time_input("End on January 01, 27", value=dtime(23,59))
+    target_time = st.time_input("Ends on January 01, 27", value=dtime(23,59))
 
 tz = timezone(timedelta(hours=-4), "EDT") if fixed_edt else ZoneInfo("America/New_York")
-TARGET = datetime(2027,01,01, target_time.hour, target_time.minute, tzinfo=tz)
+TARGET = datetime(2027,1,1, target_time.hour, target_time.minute, tzinfo=tz)
 
 st.markdown(
     f'<div class="sub">Ends on {TARGET:%A, %B %-d, %Y, %-I:%M %p} {TARGET.tzname()}'
