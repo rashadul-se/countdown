@@ -52,7 +52,7 @@ with st.sidebar:
       - **Email** if you have any questions or want to request a redemption code.
      """)
 
-     target_time = st.time_input(
+    target_time = st.time_input(
     "End time",
     value=time(23, 59),
     label_visibility="collapsed"
