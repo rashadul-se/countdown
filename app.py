@@ -33,7 +33,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.markdown('<div class="title">Smashwords End of Year Sale. Find me: Rasha Ross</div>', unsafe_allow_html=True)
+st.markdown('<div class="title">Sale! Smashwords End of Year 2026 Sale (Find me Rasha Ross)</div>', unsafe_allow_html=True)
 
 # ---- Settings -------------------------------------------------------------
 with st.sidebar:
@@ -50,7 +50,7 @@ tz = timezone(timedelta(hours=-4), "EDT") if fixed_edt else ZoneInfo("America/Ne
 TARGET = datetime(2027,1,1, target_time.hour, target_time.minute, tzinfo=tz)
 
 st.markdown(
-    f'<div class="sub">Ends on {TARGET:%A, %B %-d, %Y, %-I:%M %p} {TARGET.tzname()}'
+    f'<div class="sub">Closes on {TARGET:%A, %B %-d, %Y, %-I:%M %p} {TARGET.tzname()}'
     f" ({TARGET.astimezone(timezone.utc):%H:%M} UTC)</div>",
     unsafe_allow_html=True,
 )
@@ -75,7 +75,7 @@ def countdown():
     left = (TARGET - now).total_seconds()
 
     if left <= 0:
-        st.success("Happy New Year! Did you shop? Email or Subscribe at my channels. Upcoming Scifi Mystery, Suspense, Psychological and Crime Thriller story will be premiered on Youtube, Kindle Stores, eBook Stores, Spotify, and SoundCloud. Listen. Subscribe. Comment. Youtube @authorrashaross")
+        st.success("Happy New Year! @authorrashaross delivers sci-fi young adult, mystery, and psychological crime thrillers - watch, read, or stream on YouTube, Kindle, eBooks, Spotify, and SoundCloud. Grab launch deals. Subscribe. Drop a comment!")
         return
 
     # Earth: standard days / hours / minutes / seconds
