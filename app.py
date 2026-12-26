@@ -44,14 +44,20 @@ with st.sidebar:
         help="US daylight time ends Nov 1, 2026, so Nov 3 in New York is EST (UTC-5). "
         "Turn this on to count to UTC-4 anyway.",
     )
-    promo_copy = """**Smashwords End of the Year Sale — Ends January 1, 2027!**
-    Grab discounted and select free DRM-free ebooks before the sale wraps on **January 1, 2027**.
-    - **Subscribe** so you don't miss new releases and future promos.
-    - **Like & Comment** with what genre or book you're picking up!
-    - **Email** if you have any questions or want to request a **redemption code**."""
+    st.markdown("""
+      **Smashwords End of the Year Sale — Ends January 1, 2027!**  
+      Grab discounted and select free DRM-free ebooks before the sale wraps on **January 1, 2027**.
+      - **Subscribe** so you don't miss new releases and future promos.
+      - **Like & Comment** with what genre or book you're picking up!
+      - **Email** if you have any questions or want to request a redemption code.
+     """)
 
-    #st.markdown(promo_copy)
-    target_time = st.time_input(promo_copy, value=dtime(23,59))
+     target_time = st.time_input(
+    "End time",
+    value=time(23, 59),
+    label_visibility="collapsed"
+    )
+    #target_time = st.time_input(promo_copy, value=dtime(23,59))
 
 tz = timezone(timedelta(hours=-4), "EDT") if fixed_edt else ZoneInfo("America/New_York")
 TARGET = datetime(2027,1,1, target_time.hour, target_time.minute, tzinfo=tz)
