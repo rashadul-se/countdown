@@ -53,8 +53,8 @@ with st.sidebar:
      """)
 
     target_time = st.time_input(
-    "End time",
-    value=time(23, 59),
+    "Closes",
+    value=dtime(23, 59),
     label_visibility="collapsed"
     )
     #target_time = st.time_input(promo_copy, value=dtime(23,59))
